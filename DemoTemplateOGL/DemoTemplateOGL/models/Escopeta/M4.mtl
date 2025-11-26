@@ -1,0 +1,13 @@
+# Blender 4.2.0 MTL File: 'None'
+# www.blender.org
+
+newmtl M4
+Ka 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd textures/M4_albedo.tga
+map_Ks textures/M4_metalness.tga
+map_Ns textures/M4_roughness.tga
+map_d textures/M4_albedo.tga
+map_Bump -bm 0.300000 textures/M4_normal.tga

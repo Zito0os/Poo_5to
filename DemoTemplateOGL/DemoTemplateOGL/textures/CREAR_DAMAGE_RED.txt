@@ -1,0 +1,64 @@
+========================================
+INSTRUCCIONES: Crear textura damage_red.png
+========================================
+
+OPCIÓN 1 - Crear imagen roja semitransparente (RECOMENDADO):
+-------------------------------------------------------------
+1. Abre cualquier editor de imágenes (Photoshop, GIMP, Paint.NET, etc.)
+2. Crea una nueva imagen de 1920x1080 píxeles
+3. Rellena toda la imagen con color rojo: RGB(255, 0, 0)
+4. Ajusta la opacidad/transparencia al 30-50% para que sea semitransparente
+5. Guarda como "damage_red.png" con transparencia (canal alpha)
+6. Coloca el archivo en esta carpeta: textures/
+
+OPCIÓN 2 - Usar color rojo sólido con opacidad en código:
+---------------------------------------------------------
+1. Crea una imagen completamente roja (RGB 255, 0, 0) de 1920x1080
+2. Guarda como "damage_red.png"
+3. La transparencia se controlará mediante GL_BLEND en el código
+
+OPCIÓN 3 - Alternativa temporal (usar imagen existente):
+--------------------------------------------------------
+Si no tienes tiempo de crear la textura, puedes:
+1. Renombrar "verde.jpg" temporalmente o hacer una copia
+2. Cambiar la línea en Scenario.cpp:
+   
+   LÍNEA ACTUAL:
+   damageOverlay = new Billboard2D((WCHAR*)L"Textures/damage_red.png", 6, 6, 960, 540, 0, camara->cameraDetails);
+   
+   CAMBIAR A:
+   damageOverlay = new Billboard2D((WCHAR*)L"Textures/verde.jpg", 6, 6, 960, 540, 0, camara->cameraDetails);
+
+   Nota: Esto mostrará un overlay verde en lugar de rojo, pero funcionará para probar el sistema.
+
+HERRAMIENTAS GRATUITAS RECOMENDADAS:
+------------------------------------
+- GIMP (gratuito): https://www.gimp.org/
+- Paint.NET (Windows, gratuito): https://www.getpaint.net/
+- Photopea (online, gratuito): https://www.photopea.com/
+
+PASOS EN GIMP:
+--------------
+1. Archivo > Nuevo > 1920x1080px
+2. Seleccionar la herramienta de relleno
+3. Elegir color rojo (FF0000)
+4. Rellenar la capa
+5. Capa > Transparencia > Añadir canal alfa
+6. Ajustar opacidad de la capa al 40%
+7. Archivo > Exportar como > damage_red.png (asegurarse de guardar canal alfa)
+
+========================================
+CONFIGURACIÓN ACTUAL EN EL CÓDIGO:
+========================================
+Archivo: Scenario.cpp
+Línea: ~955 (en InitGraph)
+Textura requerida: textures/damage_red.png
+Tamaño recomendado: 1920x1080 píxeles
+Opacidad recomendada: 30-50%
+Color: Rojo puro (RGB 255, 0, 0)
+
+El efecto se activa automáticamente cuando:
+- El jugador recibe daño de un enemigo
+- El jugador recibe daño de la lluvia
+- Duración del efecto: 500ms (medio segundo)
+- El efecto hace fade out gradualmente
